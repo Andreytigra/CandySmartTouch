@@ -1,58 +1,116 @@
 package eureka.software.candysmarttouch
 
+import eureka.software.candysmarttouch.R
+
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.IntentFilter
-import android.nfc.NdefMessage
-import android.nfc.NdefRecord
 import android.nfc.NfcAdapter
-import android.nfc.Tag
 import android.nfc.tech.Ndef
+import android.nfc.Tag
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
+import it.candy.nfclibrary.classes.NFCLibrary;
+import it.candy.nfclibrary.models.StartProgramCommand;
+
+open class CandyNFCCommandMessageBase(private val payload: ByteArray) {
+    fun getData(): ByteArray = payload
+}
+
+interface NFCSendCommandInterface {
+    fun onNFCCommandFailure(exc: Exception, candyNFCCommandMessageBase: CandyNFCCommandMessageBase)
+    fun onNFCCommandSuccess(bArr: ByteArray?, candyNFCCommandMessageBase: CandyNFCCommandMessageBase)
+    fun onNFCTagPresenceConfirmed(candyNFCCommandMessageBase: CandyNFCCommandMessageBase)
+    fun onUpdateJob(i: Int, i2: Int, candyNFCCommandMessageBase: CandyNFCCommandMessageBase)
+}
+
+class MainActivity(
+    intentFiltersArray: Array<IntentFilter?>?,
+    techListsArray: Array<Array<String?>?>?
+) : AppCompatActivity() {
 
     private var nfcAdapter: NfcAdapter? = null
-    private var isWriteModeActive = false
+    private var pendingIntent: PendingIntent? = null
+    private var intentFiltersArray: Array<IntentFilter?>? = null
+    private var techListsArray: Array<Array<String?>?>? = null
 
-    // Your exact 18 bytes from the log entry
-    private val hexPayload = "d4010e02800b0502070100000000ff00f4fe"
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         nfcAdapter = NfcAdapter.getDefaultAdapter(this)
+
+        val intent = Intent(this, javaClass).apply {
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
+        val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+
+        val ndef = IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED).apply {
+            try {
+                addDataType("text/plain")
+            } catch (e: IntentFilter.MalformedMimeTypeException) {
+                throw RuntimeException("fail", e)
+            }
+        }
+        intentFiltersArray = arrayOf(ndef)
+
+        // Create tech lists for NFC tags
+        techListsArray = arrayOf(
+            arrayOf(Ndef::class.java.name)
+        )
+
         val btnPrepareNfc = findViewById<Button>(R.id.btnPrepareNfc)
 
-        // 1. Проверка: Есть ли вообще NFC в самом железе телефона
-        if (nfcAdapter == null) {
-            Toast.makeText(this, "NFC hardware is not available on this device", Toast.LENGTH_LONG).show()
-            btnPrepareNfc.isEnabled = false
-            return
-        }
-
         btnPrepareNfc.setOnClickListener {
-            // 2. Проверка перед действием: Включен ли NFC прямо сейчас
-            if (!nfcAdapter!!.isEnabled) {
-                Toast.makeText(this, "Please enable NFC first!", Toast.LENGTH_SHORT).show()
-
-                // Открываем экран системных настроек NFC
+            if (nfcAdapter?.isEnabled == false) {
                 val intent = Intent(android.provider.Settings.ACTION_NFC_SETTINGS)
                 startActivity(intent)
             } else {
-                // Если всё включено — запускаем ваш стандартный режим записи
-                isWriteModeActive = true
-                Toast.makeText(this, "Bring the device close to the appliance/tag now", Toast.LENGTH_SHORT).show()
-                enableNfcForegroundDispatch()
+                Toast.makeText(this@MainActivity, "Attempting to start washing program", Toast.LENGTH_SHORT).show()
+
+                // Create a command for starting a washing program
+                val command = StartProgramCommand(11.toByte()) // START_PROGRAM_CYCLE
+
+                // In a real implementation, this would send the actual NFC command
+                NFCLibrary.sendCommand(command, object : it.candy.nfclibrary.interfaces.NFCSendCommandInterface {
+                    override fun onNFCCommandFailure(
+                        exc: Exception?,
+                        candyNFCCommandMessageBase: it.candy.nfclibrary.models.CandyNFCCommandMessageBase?
+                    ) {
+                        Toast.makeText(this@MainActivity, R.string.program_failed, Toast.LENGTH_SHORT).show()
+                    }
+
+                    override fun onNFCCommandSuccess(
+                        bArr: ByteArray?,
+                        candyNFCCommandMessageBase: it.candy.nfclibrary.models.CandyNFCCommandMessageBase?
+                    ) {
+                        Toast.makeText(this@MainActivity, R.string.program_started, Toast.LENGTH_SHORT).show()
+                    }
+
+                    override fun onNFCTagPresenceConfirmed(
+                        candyNFCCommandMessageBase: it.candy.nfclibrary.models.CandyNFCCommandMessageBase?
+                    ) {
+                        // Tag detected
+                    }
+
+                    override fun onUpdateJob(
+                        i: Int,
+                        i2: Int,
+                        candyNFCCommandMessageBase: it.candy.nfclibrary.models.CandyNFCCommandMessageBase?
+                    ) {
+                        // Update progress
+                    }
+                })
             }
         }
     }
 
-    // Helper to turn your hex log string into a usable raw byte array
     private fun hexStringToByteArray(s: String): ByteArray {
         val len = s.length
         val data = ByteArray(len / 2)
@@ -62,62 +120,8 @@ class MainActivity : AppCompatActivity() {
         return data
     }
 
-    private fun enableNfcForegroundDispatch() {
-        val intent = Intent(this, javaClass).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_MUTABLE)
-        val filters = arrayOf(IntentFilter(NfcAdapter.ACTION_TAG_DISCOVERED))
-        nfcAdapter?.enableForegroundDispatch(this, pendingIntent, filters, null)
-    }
-
     override fun onPause() {
         super.onPause()
         nfcAdapter?.disableForegroundDispatch(this)
-    }
-
-    // This triggers automatically whenever an NFC tag touches the back of the phone
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        if (isWriteModeActive && NfcAdapter.ACTION_TAG_DISCOVERED == intent.action) {
-            val detectedTag: Tag? = intent.getParcelableExtra(NfcAdapter.EXTRA_TAG)
-            detectedTag?.let {
-                if (writeNfcData(it)) {
-                    Toast.makeText(this, "Write Successful!", Toast.LENGTH_SHORT).show()
-                    isWriteModeActive = false // Reset state
-                } else {
-                    Toast.makeText(this, "Write Failed. Try again.", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
-    private fun writeNfcData(tag: Tag): Boolean {
-        val payloadBytes = hexStringToByteArray(hexPayload)
-
-        // Creating an NDEF record with an External Type or MIME type payload
-        // Note: If the appliance reads raw data instead of NDEF format,
-        // you would need to use MifareUltralight or IsoDep transceive commands instead.
-        val ndefRecord = NdefRecord.createMime("application/octet-stream", payloadBytes)
-        val ndefMessage = NdefMessage(arrayOf(ndefRecord))
-
-        return try {
-            val ndef = Ndef.get(tag)
-            if (ndef != null) {
-                ndef.connect()
-                if (!ndef.isWritable) {
-                    return false
-                }
-                if (ndef.maxSize < ndefMessage.toByteArray().size) {
-                    return false
-                }
-                ndef.writeNdefMessage(ndefMessage)
-                ndef.close()
-                true
-            } else {
-                false
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            false
-        }
     }
 }
