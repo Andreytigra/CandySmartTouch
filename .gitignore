@@ -1,0 +1,39 @@
+# Android Studio, Kotlin and Gradle
+.idea/
+*.iml
+.gradle/
+.kotlin/
+build/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+out/
+
+# Packages and local signing material
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+
+# Local copies of upstream files, device logs and database exports
+/original/
+/app/original
+/resources/
+/logs/
+*.log
+*.db
+*.db-*
+*.sqlite*
+candy_database.sql*
+*.hprof
+
+# OS metadata
+.DS_Store
+Thumbs.db

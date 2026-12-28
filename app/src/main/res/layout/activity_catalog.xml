@@ -1,0 +1,60 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="68dp" android:background="?attr/colorSurface"
+        app:title="@string/programs" app:titleTextAppearance="?attr/textAppearanceHeadlineSmall">
+        <com.google.android.material.button.MaterialButton android:id="@+id/nfc"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp"
+            app:icon="@drawable/ic_contactless" android:text="@string/nfc"/>
+    </com.google.android.material.appbar.MaterialToolbar>
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp" android:layout_marginVertical="6dp"
+        app:hintEnabled="false" app:startIconDrawable="@drawable/ic_search" app:endIconMode="clear_text"
+        app:boxBackgroundColor="?attr/colorSurfaceContainerHigh"
+        app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="2dp"
+        app:boxCornerRadiusTopStart="32dp" app:boxCornerRadiusTopEnd="32dp"
+        app:boxCornerRadiusBottomStart="32dp" app:boxCornerRadiusBottomEnd="32dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/search"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/search_programs" android:inputType="text" android:imeOptions="actionDone"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:paddingHorizontal="16dp" android:clipToPadding="false">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/filters"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleLine="true" app:singleSelection="true" app:selectionRequired="true">
+            <com.google.android.material.chip.Chip android:id="@+id/all" style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all_cycles" android:checked="true"/>
+            <com.google.android.material.chip.Chip android:id="@+id/saved" style="@style/Widget.Material3.Chip.Filter"
+                app:chipIcon="@drawable/ic_saved" app:chipIconVisible="true" app:chipIconTint="?attr/colorOnSurfaceVariant"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stored_cycles"/>
+            <com.google.android.material.chip.Chip android:id="@+id/wash" style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wash"/>
+            <com.google.android.material.chip.Chip android:id="@+id/dry" style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dry"/>
+            <com.google.android.material.chip.Chip android:id="@+id/extra" style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/extra"/>
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp" android:paddingVertical="10dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/model" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:textColor="?attr/colorOnSurfaceVariant"
+            android:textAppearance="?attr/textAppearanceLabelMedium"/>
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="?attr/colorPrimary" android:textAppearance="?attr/textAppearanceLabelLarge"/>
+    </LinearLayout>
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:padding="32dp" android:visibility="gone"
+        android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorOnSurfaceVariant"/>
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:paddingHorizontal="16dp" android:paddingBottom="16dp"
+        android:divider="@android:color/transparent" android:dividerHeight="8dp" android:clipToPadding="false"/>
+</LinearLayout>

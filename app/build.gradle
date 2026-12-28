@@ -28,8 +28,8 @@ android {
         }
     }
     buildFeatures {
-        dataBinding true
         viewBinding true
+        buildConfig true
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
@@ -38,23 +38,9 @@ android {
 }
 
 dependencies {
-    implementation 'org.apache.commons:commons-lang3:3.6'
-    implementation libs.jackson.core
-    implementation libs.commons.lang3
     implementation libs.gson
-    implementation libs.okio
-    implementation libs.slf4j.api
-    implementation libs.guava
-    implementation libs.objenesis
-    implementation libs.commons.compress
-    implementation libs.android.async.http
-    implementation libs.rxjava
-    implementation libs.rxandroid
-    implementation libs.okhttp
-    implementation libs.glide
     implementation libs.androidx.activity.ktx
     implementation libs.androidx.appcompat
-    implementation libs.androidx.constraintlayout
     implementation libs.androidx.core.ktx
     implementation libs.material
     testImplementation libs.junit

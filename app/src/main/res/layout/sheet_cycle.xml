@@ -1,0 +1,40 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingBottom="24dp">
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/kind" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/SmartSection"/>
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp" android:textAppearance="?attr/textAppearanceHeadlineSmall"/>
+        <TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/SmartBody"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/temperatureField"
+            style="@style/CycleOption" android:hint="@string/temperature">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/temperature"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/spinField"
+            style="@style/CycleOption" android:hint="@string/spin">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/spin"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/soilField"
+            style="@style/CycleOption" android:hint="@string/soil">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/soil"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textAppearance="@style/SmartBody"/>
+        <include android:id="@+id/launch" layout="@layout/nfc_launch_button"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/save"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/save_local"
+            app:icon="@drawable/ic_saved" app:iconGravity="textStart"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/reset"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/reset_local"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,71 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        style="@style/SmartToolbar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" app:title="@string/nfc_title"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="16dp" android:orientation="vertical">
+            <com.google.android.material.card.MaterialCardView style="@style/SmartCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="20dp" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+                        <ImageView android:layout_width="48dp" android:layout_height="48dp"
+                            android:importantForAccessibility="no" android:padding="11dp"
+                            android:background="@drawable/icon_circle" android:src="@drawable/ic_contactless"
+                            app:tint="?attr/colorOnPrimaryContainer"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+                            <TextView android:id="@+id/machine" android:layout_width="match_parent"
+                                android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleMedium"/>
+                            <TextView android:id="@+id/bindingState" android:layout_width="match_parent"
+                                android:layout_height="wrap_content" android:textAppearance="@style/SmartSection"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginVertical="14dp" android:textAppearance="@style/SmartBody"
+                        android:text="@string/nfc_help"/>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/pair"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="54dp" android:text="@string/pair"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:id="@+id/check"
+                android:layout_marginTop="12dp" android:layout_width="match_parent"
+                android:layout_height="wrap_content" style="@style/Widget.SmartTouch.NfcAction"
+                android:text="@string/check_nfc"/>
+            <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:indeterminate="true" android:visibility="gone" app:trackCornerRadius="2dp"/>
+            <TextView android:id="@+id/outcome" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textAppearance="@style/SmartSection"
+                android:layout_marginVertical="10dp" android:gravity="center" android:accessibilityLiveRegion="polite"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceTitleMedium" android:text="@string/journal"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/copy"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/copy_log"/>
+            </LinearLayout>
+            <com.google.android.material.card.MaterialCardView style="@style/SmartCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+                <androidx.core.widget.NestedScrollView android:id="@+id/scroll"
+                    android:layout_width="match_parent" android:layout_height="280dp"
+                    android:scrollbars="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/report" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:fontFamily="monospace"
+                        android:textSize="12sp" android:lineSpacingExtra="4dp"
+                        android:textColor="?attr/colorOnSurfaceVariant" android:textIsSelectable="true"/>
+                </androidx.core.widget.NestedScrollView>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
